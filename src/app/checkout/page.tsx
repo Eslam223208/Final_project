@@ -78,7 +78,7 @@ export default function CheckoutPage() {
     cashOrderMutation.mutate(shippingAddress);
   };
 
-  if (isLoading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  if (isLoading) return <div className="min-h-screen flex items-center justify-center"><i className='text-2xl fa-spin fa-spinner fa-solid'></i></div>;
 
   if (!cartData?.data || cartItems.length === 0) {
     return (

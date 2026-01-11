@@ -65,14 +65,15 @@ export default function WishlistPage() {
 
   if (isLoading) return <Loading />;
 
-  // Handle error gracefully - show empty wishlist instead of error
+  if (error) return <div className="container mx-auto p-4">Error loading wishlist</div>;
+
   const wishlist = data?.data || [];
 
   return (
     <div className="container mx-auto p-4">
       <h1 className="text-2xl font-bold mb-6">Your Wishlist</h1>
 
-      {wishlist && wishlist.length === 0 ? (
+      {wishlist.length === 0 ? (
         <p>Your wishlist is empty.</p>
       ) : (
         <>

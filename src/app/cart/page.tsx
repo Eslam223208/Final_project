@@ -30,7 +30,7 @@ export default function CartPage() {
   const cartItems = cartData?.data?.products || [];
   const totalPrice = cartData?.data?.totalCartPrice || 0;
 
-  if (isLoading) return <div className="container mx-auto p-4">Loading...</div>;
+  if (isLoading) return <div className="container mx-auto p-4 flex justify-center items-center"><i className='text-2xl fa-spin fa-spinner fa-solid'></i></div>;
 
   if (error) return <div className="container mx-auto p-4">Error loading cart</div>;
 

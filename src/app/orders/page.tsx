@@ -45,7 +45,7 @@ export default function OrdersPage() {
     queryFn: getUserOrders,
   });
 
-  if (isLoading) return <div className="min-h-screen flex items-center justify-center">Loading orders...</div>;
+  if (isLoading) return <div className="min-h-screen flex items-center justify-center"><i className='text-2xl fa-spin fa-spinner fa-solid'></i></div>;
 
   if (error) return <div className="min-h-screen flex items-center justify-center">Error loading orders</div>;
 

@@ -32,7 +32,7 @@ export default function Navbar() {
     { path: '/categories', content: 'Categories' },
     { path: '/brands', content: 'Brands' },
     { path: '/cart', content: 'Cart' },
-    { path: '/wishlist', content: 'Wishlist' },
+    { path: '/wishList', content: 'Wishlist' },
     { path: '/orders', content: 'Orders' },
   ];
 
