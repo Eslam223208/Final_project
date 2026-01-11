@@ -15,6 +15,7 @@ import {
   RegisterSchemaValidation,
 } from "@/src/scheme/register.scheme";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { signIn } from "next-auth/react";
 import React from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
@@ -35,7 +36,7 @@ export default function page() {
   async function onsubmit(data: RegisterSchemaValidation) {
     try {
       const response = await fetch(
-        "https://ecommerce.routemisr.com/api/v1/auth/signup",
+        `${process.env.NEXT_PUBLIC_API || 'https://ecommerce.routemisr.com/api/v1'}/auth/signup`,
         {
           method: "POST",
           headers: {
@@ -54,6 +55,18 @@ export default function page() {
       const result = await response.json();
       if (response.ok) {
         toast.success("User registered successfully!");
+        // Automatically log in the user after successful registration
+        const loginResponse = await signIn('credentials', {
+          email: data.email,
+          password: data.password,
+          callbackUrl: '/',
+          redirect: false
+        });
+        if (loginResponse?.ok) {
+          window.location.href = loginResponse.url || '/';
+        } else {
+          toast.error("Registration successful, but login failed. Please try logging in manually.");
+        }
       } else {
         toast.error(result.message || "Something went wrong");
       }
